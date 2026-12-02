@@ -18,7 +18,6 @@ export async function fetchJson<T>(url: URL): Promise<T> {
 
 export async function loadClubData(): Promise<void> {
     try {
-        // Fetch all JSON files concurrently
         const [info, officersData, projectsData, eventsData, iconsData] = await Promise.all([
             fetchJson<ClubInfo>(new URL("../data/info.json", import.meta.url)),
             fetchJson<OfficersData>(new URL("../data/officers.json", import.meta.url)),
@@ -27,20 +26,23 @@ export async function loadClubData(): Promise<void> {
             fetchJson<IconsData>(new URL("../data/icons.json", import.meta.url))
         ]);
 
-        // 1. Populate SVG icons
+        // Set icons
         document.querySelectorAll<SVGElement>('[data-icon]').forEach(icon => {
-            const iconName = icon.dataset.icon;
+            const iconName: string | undefined = icon.dataset.icon;
             if (iconName && iconsData[iconName]) {
                 icon.innerHTML = iconsData[iconName];
             }
         });
 
-        // 2. Populate Info & Links
+        // Set email links
         document.querySelectorAll<HTMLAnchorElement>('a[href^="mailto:"]').forEach(el => {
             el.href = `mailto:${info.links.email}`;
-            el.querySelector<HTMLElement>('.value')?.replaceChildren(
-                info.links.email
-            );
+            const valueElement: HTMLElement | null = el.querySelector<HTMLElement>('.value');
+            if (valueElement) {
+                valueElement.replaceChildren(
+                    info.links.email
+                );
+            }
         });
 
         // Update Discord links

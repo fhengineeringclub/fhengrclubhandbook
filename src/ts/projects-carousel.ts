@@ -26,18 +26,18 @@ export function initProjectsCarousel(): void {
     prependClones.reverse().forEach(card => track.prepend(card));
     appendClones.forEach(card => track.append(card));
 
-    let isDragging = false;
-    let lastPointerX = 0;
-    let lastPointerTime = 0;
-    let velocity = BASE_SPEED;
-    let cycleWidth = 0;
-    let animationFrame = 0;
-    let lastFrameTime = performance.now();
+    let isDragging: boolean = false;
+    let lastPointerX: number = 0;
+    let lastPointerTime: number = 0;
+    let velocity: number = BASE_SPEED;
+    let cycleWidth: number = 0;
+    let animationFrame: number = 0;
+    let lastFrameTime: number = performance.now();
     let selectedCard: HTMLElement | null = null;
 
     const calculateCycleWidth = (): number => {
-        const styles = getComputedStyle(track);
-        const gap = parseFloat(styles.columnGap || styles.gap) || 0;
+        const styles: CSSStyleDeclaration = getComputedStyle(track);
+        const gap: number = Number.parseFloat(styles.columnGap || styles.gap) || 0;
         return originalCards.reduce((total, card) => total + card.offsetWidth, 0)
             + gap * originalCards.length;
     };
@@ -91,7 +91,7 @@ export function initProjectsCarousel(): void {
     window.addEventListener("resize", recalculate);
 
     track.querySelectorAll<HTMLElement>(".proj").forEach(card => {
-        card.addEventListener("click", () => {
+        card.addEventListener("click", (): void => {
             if (selectedCard && selectedCard !== card) {
                 selectedCard.classList.remove("is-selected");
             }
@@ -99,14 +99,17 @@ export function initProjectsCarousel(): void {
             selectedCard = card;
             selectedCard.classList.add("is-selected");
             track.scrollTo({
-                left: card.offsetLeft + card.offsetWidth / 2 - track.clientWidth / 2,
+                left:
+                    card.offsetLeft +
+                    card.offsetWidth / 2 -
+                    track.clientWidth / 2,
                 behavior: "instant"
             });
             normalizeScrollPosition();
             updateCardDepth();
         });
 
-        card.addEventListener("pointerleave", () => {
+        card.addEventListener("pointerleave", (): void => {
             if (selectedCard !== card) return;
             card.classList.remove("is-selected");
             selectedCard = null;
