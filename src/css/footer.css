@@ -1,33 +1,33 @@
 /* ---------- 7. FOOTER, BACK-TO-TOP, FUN EXTRAS ---------- */
-footer{background:var(--navy-dark); color:var(--cream); text-align:center; padding:56px 20px 44px}
+footer{background:var(--color-navy-dark); color:var(--color-cream); text-align:center; padding:56px 20px 44px}
 footer img{width:74px; height:74px; object-fit:contain; margin:0 auto}
-footer h2{font-size:clamp(1.8rem,8vw,2.6rem); color:var(--cream); margin-top:20px}
-footer p{color:#c3cee6; margin:14px auto 0; font-size:15.5px; line-height:1.6; max-width:520px}
+footer h2{font-size:clamp(1.8rem,8vw,2.6rem); color:var(--color-cream); margin-top:20px}
+footer p{color:var(--color-text-on-dark); margin:14px auto 0; font-size:15.5px; line-height:1.6; max-width:520px}
 .foot-links{margin-top:26px; display:flex; flex-direction:column; gap:8px}
-.foot-links a{color:var(--gold-light); text-decoration:none; font-size:14.5px}
-footer .credit{margin-top:34px; font-size:12px; color:#7f8caf; letter-spacing:.3px}
+.foot-links a{color:var(--color-gold-light); text-decoration:none; font-size:14.5px}
+footer .credit{margin-top:34px; font-size:12px; color:var(--color-text-credit); letter-spacing:.3px}
 
 .to-top{
     position:fixed; left:18px; bottom:18px; z-index:60;
     width:48px; height:48px; border-radius:50%;
-    background:var(--gold); color:var(--navy-dark);
+    background:var(--color-gold); color:var(--color-navy-dark);
     display:flex; align-items:center; justify-content:center;
-    text-decoration:none; box-shadow:0 4px 14px rgba(0,0,0,.28);
+    text-decoration:none; box-shadow:0 4px 14px var(--color-shadow-black-28);
 }
 .to-top svg{width:22px; height:22px; stroke-width:2.4}
 
 /* the cinder block photo that pops in while you scroll */
-.reveal-pop{background:var(--navy-dark); padding:44px 20px; text-align:center; overflow:hidden}
+.reveal-pop{background:var(--color-navy-dark); padding:44px 20px; text-align:center; overflow:hidden}
 .reveal-pop-inner{max-width:320px; margin:0 auto}
 .reveal-pop img{
     width:230px; margin:0 auto;
-    filter:drop-shadow(0 10px 18px rgba(0,0,0,.45));
+    filter:drop-shadow(0 10px 18px var(--color-shadow-black-45));
     opacity:0; transform:scale(.4) rotate(-14deg);
     transition:opacity .5s ease, transform .6s cubic-bezier(.34,1.56,.64,1);
 }
 .reveal-pop.in-view img{opacity:1; transform:scale(1) rotate(0deg)}
 .reveal-pop p{
-    color:var(--gold-light); font-size:13.5px; margin-top:16px; line-height:1.5;
+    color:var(--color-gold-light); font-size:13.5px; margin-top:16px; line-height:1.5;
     opacity:0; transform:translateY(8px);
     transition:opacity .5s ease .2s, transform .5s ease .2s;
 }
@@ -37,7 +37,7 @@ footer .credit{margin-top:34px; font-size:12px; color:#7f8caf; letter-spacing:.3
 .fish-swim, .plane-fly{
     position:fixed; left:0; z-index:80;
     pointer-events:none; opacity:0;
-    filter:drop-shadow(0 8px 16px rgba(0,0,0,.35));
+    filter:drop-shadow(0 8px 16px var(--color-shadow-black-35));
 }
 .fish-swim{top:38%; width:190px; animation:fishSwim 6s ease-in-out forwards}
 .plane-fly{top:16%; width:260px; left:-14%; animation:planeFly 5.5s ease-in-out forwards}
@@ -59,4 +59,3 @@ footer .credit{margin-top:34px; font-size:12px; color:#7f8caf; letter-spacing:.3
     92%{opacity:1}
     100%{transform:translate(135vw,12vh) rotate(4deg); opacity:0}
 }
-

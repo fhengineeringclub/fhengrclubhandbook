@@ -1,30 +1,52 @@
 @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500..700&family=Public+Sans:wght@400..700&display=swap');
 
- /* ---------- 1. COLORS AND BASICS ---------- */
+ /* ---------- 1. DESIGN TOKENS AND BASICS ---------- */
 :root{
-    --navy-dark:#0d1c38;
-    --navy:#14284d;
-    --cream:#f7f2e7;
-    --cream-2:#efe6d2;
-    --gold:#c69a44;
-    --gold-light:#e6c98a;
-    --ink:#14284d;
-    --muted:#4a5468;
-    --hair:#e2d9c2;
+    --font-body:'Public Sans', Arial, sans-serif;
+    --font-heading:'Oswald', Arial, sans-serif;
+
+    --color-navy-dark:#0d1c38;
+    --color-navy:#14284d;
+    --color-cream:#f7f2e7;
+    --color-cream-dark:#efe6d2;
+    --color-gold:#c69a44;
+    --color-gold-light:#e6c98a;
+    --color-white:#fff;
+    --color-text:var(--color-navy);
+    --color-text-muted:#4a5468;
+    --color-text-on-dark:#c3cee6;
+    --color-text-label:#8a8265;
+    --color-text-credit:#7f8caf;
+    --color-border:#e2d9c2;
+
+    --color-overlay-white-5:rgba(255,255,255,.05);
+    --color-overlay-white-6:rgba(255,255,255,.06);
+    --color-overlay-white-8:rgba(255,255,255,.08);
+    --color-border-gold-20:rgba(230,201,138,.2);
+    --color-border-gold-25:rgba(230,201,138,.25);
+    --color-border-gold-45:rgba(230,201,138,.45);
+    --color-shadow-black-15:rgba(0,0,0,.15);
+    --color-shadow-black-20:rgba(0,0,0,.2);
+    --color-shadow-black-28:rgba(0,0,0,.28);
+    --color-shadow-black-35:rgba(0,0,0,.35);
+    --color-shadow-black-45:rgba(0,0,0,.45);
+    --color-shadow-navy-8:rgba(20,40,77,.08);
+    --color-shadow-navy-18:rgba(20,40,77,.18);
+    --color-shadow-navy-24:rgba(20,40,77,.24);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth; scroll-padding-top:110px} /* keeps headings from hiding under the sticky nav */
 body{
     margin:0;
-    background:var(--cream);
-    color:var(--ink);
-    font-family:'Public Sans', Arial, sans-serif;
+    background:var(--color-cream);
+    color:var(--color-text);
+    font-family:var(--font-body);
     font-size:17px;
     line-height:1.6;
     -webkit-font-smoothing:antialiased;
 }
 h1,h2,h3{
-    font-family:'Oswald', Arial, sans-serif;
+    font-family:var(--font-heading);
     text-transform:uppercase;
     line-height:1.1;
     margin:0;
@@ -33,19 +55,18 @@ p{margin:0}
 img{display:block; max-width:100%; height:auto}
 a{color:inherit}
 .wrap{padding:0 20px}
-.muted{color:var(--muted)}
+.muted{color:var(--color-text-muted)}
 
 /* all inline icons share these settings */
 svg.i{fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
 
 /* small gold label above a heading */
 .eyebrow{
-    font-family:'Oswald', Arial, sans-serif;
+    font-family:var(--font-heading);
     font-size:13px;
     font-weight:600;
     letter-spacing:3px;
     text-transform:uppercase;
-    color:var(--gold);
+    color:var(--color-gold);
 }
-.eyebrow.light{color:var(--gold-light)}
-
+.eyebrow.light{color:var(--color-gold-light)}

@@ -1,10 +1,10 @@
 /* ---------- 4. SECTIONS (background colors) ---------- */
 section{padding:52px 0}
-section.dark{background:var(--navy-dark); color:var(--cream)}
-section.navy{background:var(--navy); color:var(--cream)}
-section.tint{background:var(--cream-2)}
-section.dark .muted, section.navy .muted{color:#c3cee6}
-section.dark h2, section.navy h2, section.dark .step h3{color:var(--cream)}
+section.dark{background:var(--color-navy-dark); color:var(--color-cream)}
+section.navy{background:var(--color-navy); color:var(--color-cream)}
+section.tint{background:var(--color-cream-dark)}
+section.dark .muted, section.navy .muted{color:var(--color-text-on-dark)}
+section.dark h2, section.navy h2, section.dark .step h3{color:var(--color-cream)}
 
 .section-head{margin-bottom:26px}
 .section-head h2{font-size:clamp(1.7rem,7vw,2.4rem); margin-top:8px}
@@ -25,23 +25,22 @@ ul.list.diamonds{list-style:none; padding-left:0}
 ul.list.diamonds li{padding-left:26px; position:relative}
 ul.list.diamonds li::before{
     content:"◆"; position:absolute; left:0; top:1px;
-    color:var(--gold); font-size:11px;
+    color:var(--color-gold); font-size:11px;
 }
 
 /* highlighted boxes */
 .callout, .advisors{
-    background:var(--navy); color:var(--cream);
+    background:var(--color-navy); color:var(--color-cream);
     border-radius:14px; padding:20px 22px; margin-top:22px;
     font-weight:600; font-size:16px; line-height:1.5;
 }
 section.dark .callout, section.navy .callout,
-section.dark .advisors, section.navy .advisors{background:rgba(255,255,255,.08)}
-.callout.soft{background:var(--cream-2); color:var(--ink); font-weight:500}
+section.dark .advisors, section.navy .advisors{background:var(--color-overlay-white-8)}
+.callout.soft{background:var(--color-cream-dark); color:var(--color-text); font-weight:500}
 .callout.row{display:flex; gap:14px; align-items:center}
-.callout.row svg{width:26px; height:26px; flex:0 0 auto; color:var(--gold-light)}
-.callout.soft.row svg{width:24px; height:24px; color:var(--gold)}
+.callout.row svg{width:26px; height:26px; flex:0 0 auto; color:var(--color-gold-light)}
+.callout.soft.row svg{width:24px; height:24px; color:var(--color-gold)}
 .callout .eyebrow, .advisors .eyebrow{margin-bottom:6px}
 .mt-10{margin-top:10px}
 .mt-20{margin-top:20px}
 .mt-26{margin-top:26px}
-
